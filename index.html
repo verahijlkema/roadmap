@@ -10,8 +10,13 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <style>
-.hero{padding-top:48px;padding-bottom:24px;display:flex;flex-direction:column;gap:16px}
-.poster{position:relative;border-radius:16px;overflow:hidden;margin-top:12px;container-type:inline-size}
+.hero{padding-top:28px;padding-bottom:24px;display:flex;flex-direction:column;gap:16px}
+.mtitle{display:none;flex-direction:column;gap:10px}
+.ptitle{position:absolute;left:5%;top:3%;width:30%;z-index:2;display:flex;flex-direction:column;gap:1cqw}
+.ptitle .pe2{margin:0;font-family:'IBM Plex Mono',monospace;font-size:1.15cqw;letter-spacing:.1em;color:var(--magenta)}
+.ptitle h1{font-size:3cqw;line-height:1.02}
+.poster[data-focus] .ptitle{opacity:.3;transition:opacity .25s}
+.poster{position:relative;border-radius:18px;overflow:hidden;container-type:inline-size;width:calc(100% - 48px);max-width:1440px;margin:0 auto}
 .poster img{width:100%;height:auto}
 .dim{position:absolute;inset:0;z-index:1;background:rgba(255,253,249,.74);opacity:0;transition:opacity .25s;pointer-events:none}
 .poster[data-focus] .dim{opacity:1}
@@ -46,7 +51,7 @@
 .card p{margin:0;font-size:16px}
 .card .go{margin-top:auto;padding-top:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--plum)}
 
-.background{background:var(--beige);margin-top:48px}
+.background{background:var(--beige);margin-top:24px}
 .background .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px}
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .box{background:var(--paper);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
@@ -58,12 +63,16 @@
 .src{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:auto !important}
 .quote{font-size:15px !important;color:var(--plum);background:var(--beige);border-radius:12px;padding:14px 16px}
 .quote .eyebrow{display:block;font-size:11px;margin-bottom:6px}
+.phase-b{display:flex;flex-direction:column;gap:4px}
+.pb{margin:0 !important;font-weight:700;color:var(--plum);font-size:15px !important}
+.bul{margin:0;padding-left:18px;font-size:15px;line-height:1.45;color:var(--dark)}
+.bul li::marker{color:var(--magenta)}
 .steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
 .steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center}
 .steps b{display:block;color:var(--plum)}
 .steps div>span{color:var(--muted)}
-@media (max-width:900px){.cards{display:grid;grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.ptext,.tl,.base,.dim{display:none}}
+@media (max-width:900px){.cards{display:grid;grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.ptext,.tl,.base,.dim,.ptitle{display:none}.mtitle{display:flex}.poster{width:100%;border-radius:0}}
 </style>
 </head>
 <body>
@@ -80,32 +89,32 @@
 </header>
 
 <main>
-<section class="wrap hero">
-<p class="eyebrow"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p>
-<h1><span data-l="nl">Is dit <em>normaal</em>?</span><span data-l="en">Is this <em>normal</em>?</span></h1>
-<p class="lead"><span data-l="nl">Rond je 40e kunnen je hormonen gaan schommelen. Dat kan veel verschillende klachten geven, ook als je nog gewoon menstrueert.</span><span data-l="en">Around your 40s, your hormones can start to fluctuate. This can cause many different complaints, even if you still have regular periods.</span></p>
+<section class="hero">
+<div class="mtitle wrap"><p class="eyebrow"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p>
+<h1><span data-l="nl">Is dit de <em>perimenopauze</em>?</span><span data-l="en">Is this <em>perimenopause</em>?</span></h1></div>
 
 <div class="poster" id="poster">
-<img src="assets/roadmap-poster.jpg" srcset="assets/roadmap-poster-small.jpg 1200w, assets/roadmap-poster.jpg 2400w" sizes="(max-width:1168px) 100vw, 1072px" width="2400" height="1662" alt="Roadmap als landschap: van een wankele brug nu, via een viaduct, naar een stevige weg in 2040, met drie cirkels voor de toolbox, het dagboek en de testkit.">
+<div class="ptitle"><p class="pe2"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p><h1><span data-l="nl">Is dit de <em>perimenopauze</em>?</span><span data-l="en">Is this <em>perimenopause</em>?</span></h1></div>
+<img src="assets/roadmap-poster.jpg" srcset="assets/roadmap-poster-small.jpg 1200w, assets/roadmap-poster.jpg 2400w" sizes="(max-width:1488px) 100vw, 1440px" width="2400" height="1662" alt="Roadmap als landschap: van een wankele brug nu, via een viaduct, naar een stevige weg in 2040, met drie cirkels voor de toolbox, het dagboek en de testkit.">
 <div class="dim" aria-hidden="true"></div>
 <a class="spot" data-c="toolbox" href="toolbox/" style="left:4.98%;top:38.7%" aria-label="Toolbox" tabindex="-1"></a>
 <a class="spot" data-c="dagboek" href="dagboek/" style="left:34.83%;top:31%" aria-label="Dagboek" tabindex="-1"></a>
 <a class="spot" data-c="testkit" href="testkit/" style="left:65.04%;top:20.56%" aria-label="Testkit" tabindex="-1"></a>
-<a class="ptext" data-c="toolbox" href="toolbox/" style="left:5%;top:19%">
+<a class="ptext" data-c="toolbox" href="toolbox/" style="left:5%;top:21%">
 <span class="pe"><span data-l="nl">WETEN</span><span data-l="en">KNOW</span><i><span data-l="nl">nu tot 2030</span><span data-l="en">now to 2030</span></i></span>
-<b><span data-l="nl">Is dit de <em>perimenopauze</em>?</span><span data-l="en">Is this <em>perimenopause</em>?</span></b>
+<b><span data-l="nl">Ken de <em>signalen</em></span><span data-l="en">Know the <em>signs</em></span></b>
 <span class="pd"><span data-l="nl">Waaiers en kaarten die patiënten en huisartsen helpen klachten te herkennen.</span><span data-l="en">Fans and cards that help patients and GPs recognise complaints.</span></span>
 <span class="go"><span data-l="nl">Bekijk de toolbox →</span><span data-l="en">See the toolbox →</span></span>
 </a>
 <a class="ptext" data-c="dagboek" href="dagboek/" style="left:34.8%;top:11.5%">
 <span class="pe"><span data-l="nl">DOEN</span><span data-l="en">DO</span><i>2030 - 2035</i></span>
-<b><span data-l="nl">Herken je je <em>patronen</em>?</span><span data-l="en">Do you see your <em>patterns</em>?</span></b>
+<b><span data-l="nl">Herken je <em>patronen</em></span><span data-l="en">Spot your <em>patterns</em></span></b>
 <span class="pd"><span data-l="nl">Een dagboek waarin je vertelt, typt of aantikt hoe je dag was.</span><span data-l="en">A diary where you tell, type or tap how your day was.</span></span>
 <span class="go"><span data-l="nl">Probeer het dagboek →</span><span data-l="en">Try the diary →</span></span>
 </a>
 <a class="ptext" data-c="testkit" href="testkit/" style="left:65%;top:1.5%">
 <span class="pe"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span><i>2035 - 2040</i></span>
-<b><span data-l="nl">Wat doen je <em>hormonen</em>?</span><span data-l="en">What are your <em>hormones</em> doing?</span></b>
+<b><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></b>
 <span class="pd"><span data-l="nl">Een testkit die hormoonpatronen meet, naast hoe je je voelt.</span><span data-l="en">A testkit that measures hormone patterns, next to how you feel.</span></span>
 <span class="go"><span data-l="nl">Bekijk de testkit →</span><span data-l="en">See the testkit →</span></span>
 </a>
@@ -128,22 +137,22 @@
 })();
 </script>
 
-<div class="cards">
+<div class="cards wrap">
 <a class="card" href="toolbox/">
 <div class="card-top"><p class="eyebrow"><span data-l="nl">WETEN</span><span data-l="en">KNOW</span></p><span class="tag"><span data-l="nl">In gebruik</span><span data-l="en">In use</span></span></div>
-<h3><span data-l="nl">Is dit de <em>perimenopauze</em>?</span><span data-l="en">Is this <em>perimenopause</em>?</span></h3>
+<h3><span data-l="nl">Ken de <em>signalen</em></span><span data-l="en">Know the <em>signs</em></span></h3>
 <p><span data-l="nl">Waaiers en kaarten die patiënten en huisartsen helpen klachten te herkennen en te bespreken.</span><span data-l="en">Fans and cards that help patients and GPs recognise and discuss complaints.</span></p>
 <span class="go"><span data-l="nl">Bekijk de toolbox →</span><span data-l="en">See the toolbox →</span></span>
 </a>
 <a class="card" href="dagboek/">
 <div class="card-top"><p class="eyebrow"><span data-l="nl">DOEN</span><span data-l="en">DO</span></p><span class="tag">Prototype</span></div>
-<h3><span data-l="nl">Herken je je <em>patronen</em>?</span><span data-l="en">Do you see your <em>patterns</em>?</span></h3>
+<h3><span data-l="nl">Herken je <em>patronen</em></span><span data-l="en">Spot your <em>patterns</em></span></h3>
 <p><span data-l="nl">Een dagboek waarin je vertelt, typt of aantikt hoe je dag was. Zo zie je wat steeds terugkomt.</span><span data-l="en">A diary where you tell, type or tap how your day was, so you can see what keeps coming back.</span></p>
 <span class="go"><span data-l="nl">Probeer het dagboek →</span><span data-l="en">Try the diary →</span></span>
 </a>
 <a class="card" href="testkit/">
 <div class="card-top"><p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p><span class="tag"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></span></div>
-<h3><span data-l="nl">Wat doen je <em>hormonen</em>?</span><span data-l="en">What are your <em>hormones</em> doing?</span></h3>
+<h3><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></h3>
 <p><span data-l="nl">Een testkit voor thuis die hormoonpatronen meet, naast hoe je je voelt.</span><span data-l="en">A home testkit that measures hormone patterns, next to how you feel.</span></p>
 <span class="go"><span data-l="nl">Bekijk de testkit →</span><span data-l="en">See the testkit →</span></span>
 </a>
@@ -156,7 +165,7 @@
 <div class="about">
 <div class="box">
 <h3><span data-l="nl">Het onderwerp</span><span data-l="en">The topic</span></h3>
-<p><span data-l="nl">De perimenopauze is de fase vóór de laatste menstruatie. Klachten worden vaak laat herkend, door patiënten én zorgverleners.</span><span data-l="en">Perimenopause is the phase before the final period. Complaints are often recognised late, by patients and clinicians alike.</span></p>
+<p><span data-l="nl">Rond je 40e kunnen je hormonen gaan schommelen. Dat kan veel verschillende klachten geven, ook als je nog gewoon menstrueert. Deze fase heet de perimenopauze. Klachten worden vaak laat herkend, door patiënten én zorgverleners.</span><span data-l="en">Around your 40s, your hormones can start to fluctuate. This can cause many different complaints, even if you still have regular periods. This phase is called perimenopause. Complaints are often recognised late, by patients and clinicians alike.</span></p>
 <ul class="stats">
 <li><b>1,8 mln</b><span><span data-l="nl">vrouwen in Nederland zitten in de overgang</span><span data-l="en">women in the Netherlands are in the menopausal transition</span></span></li>
 <li><b><span data-l="nl">1 op 3</span><span data-l="en">1 in 3</span></b><span><span data-l="nl">heeft klachten die het dagelijks leven raken</span><span data-l="en">have complaints that affect daily life</span></span></li>
@@ -166,17 +175,36 @@
 </div>
 <div class="box">
 <h3><span data-l="nl">Het project</span><span data-l="en">The project</span></h3>
-<p><span data-l="nl">Afstudeerproject van de master Integrated Product Design aan de TU Delft, samen met Ksyos.</span><span data-l="en">Graduation project in the MSc Integrated Product Design at TU Delft, in collaboration with Ksyos.</span></p>
-<p class="quote"><span class="eyebrow"><span data-l="nl">ONTWERPDOEL</span><span data-l="en">DESIGN AIM</span></span><span data-l="nl">Patiënten en huisartsen helpen deze levensfase op tijd en met vertrouwen te herkennen, met een gedeelde taal om klachten te benoemen.</span><span data-l="en">Help patients and GPs recognise this life phase in time and with confidence, with a shared language to name symptoms.</span></p>
+<p><span data-l="nl">"Is this normal?" is een afstudeerproject binnen de master Integrated Product Design aan de TU Delft, uitgevoerd in samenwerking met Ksyos, een organisatie voor anderhalvelijnszorg. Het project onderzoekt hoe patiënten en zorgverleners de perimenopauze samen eerder en beter kunnen herkennen.</span><span data-l="en">"Is this normal?" is a graduation project in the MSc Integrated Product Design at TU Delft, carried out in collaboration with Ksyos, a provider of intermediate (1.5-line) care. It explores how patients and clinicians can recognise perimenopause earlier and better, together.</span></p>
+<p class="quote"><span class="eyebrow"><span data-l="nl">ONTWERPDOEL</span><span data-l="en">DESIGN AIM</span></span><span data-l="nl">Het diagnostisch proces verbeteren, door patiënten en huisartsen een gedeelde taal en een kader te geven om klachten te benoemen en te plaatsen.</span><span data-l="en">Improve the diagnostic process by giving patients and GPs a shared language and framework to name and place symptoms.</span></p>
 <p class="src">Vera Hijlkema, <span data-l="nl">december 2026</span><span data-l="en">December 2026</span></p>
 </div>
 <div class="box">
 <h3><span data-l="nl">De aanpak</span><span data-l="en">The approach</span></h3>
-<ol class="steps">
-<li><div><b><span data-l="nl">Begrijpen</span><span data-l="en">Understand</span></b><span><span data-l="nl">164 enquête-antwoorden, 11 interviews, 10 locaties bezocht</span><span data-l="en">164 survey answers, 11 interviews, 10 sites visited</span></span></div></li>
-<li><div><b><span data-l="nl">Samenbrengen</span><span data-l="en">Synthesise</span></b><span><span data-l="nl">145 contextfactoren, 9 toekomstbeelden, 7 ontwerpprincipes</span><span data-l="en">145 context factors, 9 futures, 7 design principles</span></span></div></li>
-<li><div><b><span data-l="nl">Ontwerpen</span><span data-l="en">Design</span></b><span><span data-l="nl">3 co-designsessies, 3 testrondes, 6 vergelijkende evaluaties</span><span data-l="en">3 co-design sessions, 3 test rounds, 6 comparative evaluations</span></span></div></li>
-</ol>
+<div class="phase-b">
+<p class="pb"><span data-l="nl">Begrijpen</span><span data-l="en">Understand</span></p>
+<ul class="bul">
+<li><span data-l="nl">164 enquête-antwoorden</span><span data-l="en">164 survey answers</span></li>
+<li><span data-l="nl">11 interviews met patiënten en zorgverleners</span><span data-l="en">11 interviews with patients and clinicians</span></li>
+<li><span data-l="nl">10 locaties bezocht</span><span data-l="en">10 sites visited</span></li>
+</ul>
+</div>
+<div class="phase-b">
+<p class="pb"><span data-l="nl">Samenbrengen</span><span data-l="en">Synthesise</span></p>
+<ul class="bul">
+<li><span data-l="nl">145 contextfactoren in 9 clusters</span><span data-l="en">145 context factors in 9 clusters</span></li>
+<li><span data-l="nl">9 toekomstbeelden</span><span data-l="en">9 possible futures</span></li>
+<li><span data-l="nl">7 ontwerpprincipes</span><span data-l="en">7 design principles</span></li>
+</ul>
+</div>
+<div class="phase-b">
+<p class="pb"><span data-l="nl">Ontwerpen</span><span data-l="en">Design</span></p>
+<ul class="bul">
+<li><span data-l="nl">3 co-designsessies</span><span data-l="en">3 co-design sessions</span></li>
+<li><span data-l="nl">3 testrondes en 6 vergelijkende evaluaties</span><span data-l="en">3 test rounds and 6 comparative evaluations</span></li>
+<li><span data-l="nl">Feedback van 9 reviewers</span><span data-l="en">Feedback from 9 reviewers</span></li>
+</ul>
+</div>
 </div>
 </div>
 </div>
