@@ -11,14 +11,13 @@
 <script src="assets/site.js"></script>
 <style>
 .hero{padding-top:28px;padding-bottom:24px;display:flex;flex-direction:column;gap:16px}
-.mtitle{display:none;flex-direction:column;gap:10px}
+.htitle{display:flex;flex-direction:column;gap:10px;width:calc(100% - 48px);max-width:1440px;margin:0 auto;box-sizing:border-box;padding:28px 0 24px 5%}
+.topbar .wrap{width:calc(100% - 48px);max-width:1440px;padding:0 5%;box-sizing:border-box}
+.htitle h1{font-size:clamp(34px,5.2vw,68px);line-height:1.02}
 .bigt{color:var(--dark);font-weight:800;letter-spacing:-0.025em}
 .bigt i{font-style:normal;color:var(--orange)}
 .bigt em{font-style:normal;color:var(--magenta)}
-.ptitle{position:absolute;left:5%;top:2%;width:31%;z-index:2;display:flex;flex-direction:column;gap:1cqw}
-.ptitle .pe2{margin:0;font-family:'IBM Plex Mono',monospace;font-size:1.15cqw;letter-spacing:.1em;color:var(--magenta)}
-.ptitle h1{font-size:3.8cqw;line-height:1}
-.poster[data-focus] .ptitle{opacity:.3;transition:opacity .25s}
+
 .poster{position:relative;border-radius:18px;overflow:hidden;container-type:inline-size;width:calc(100% - 48px);max-width:1440px;margin:0 auto}
 .poster img{width:100%;height:auto}
 .dim{position:absolute;inset:0;z-index:1;background:rgba(255,253,249,.74);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -75,7 +74,7 @@
 .steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center}
 .steps b{display:block;color:var(--plum)}
 .steps div>span{color:var(--muted)}
-@media (max-width:900px){.cards{display:grid;grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.ptext,.tl,.base,.dim,.ptitle{display:none}.mtitle{display:flex}.poster{width:100%;border-radius:0}}
+@media (max-width:900px){.cards{display:grid;grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.ptext,.tl,.base,.dim{display:none}.poster{width:100%;border-radius:0}.htitle{padding-left:0}}
 </style>
 </head>
 <body>
@@ -93,17 +92,17 @@
 
 <main>
 <section class="hero">
-<div class="mtitle wrap"><p class="eyebrow"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p>
+<div class="htitle"><p class="eyebrow"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p>
 <h1 class="bigt"><span data-l="nl">Is dit de <i>peri</i><em>menopauze?</em></span><span data-l="en">Is this <i>peri</i><em>menopause?</em></span></h1></div>
 
 <div class="poster" id="poster">
-<div class="ptitle"><p class="pe2"><span data-l="nl">ROADMAP NAAR 2040</span><span data-l="en">ROADMAP TOWARDS 2040</span></p><h1 class="bigt"><span data-l="nl">Is dit de <i>peri</i><em>menopauze?</em></span><span data-l="en">Is this <i>peri</i><em>menopause?</em></span></h1></div>
+
 <img src="assets/roadmap-poster.jpg" srcset="assets/roadmap-poster-small.jpg 1200w, assets/roadmap-poster.jpg 2400w" sizes="(max-width:1488px) 100vw, 1440px" width="2400" height="1662" alt="Roadmap als landschap: van een wankele brug nu, via een viaduct, naar een stevige weg in 2040, met drie cirkels voor de toolbox, het dagboek en de testkit.">
 <div class="dim" aria-hidden="true"></div>
 <a class="spot" data-c="toolbox" href="toolbox/" style="left:4.98%;top:38.7%" aria-label="Toolbox" tabindex="-1"></a>
 <a class="spot" data-c="dagboek" href="dagboek/" style="left:34.83%;top:31%" aria-label="Dagboek" tabindex="-1"></a>
 <a class="spot" data-c="testkit" href="testkit/" style="left:65.04%;top:20.56%" aria-label="Testkit" tabindex="-1"></a>
-<a class="ptext" data-c="toolbox" href="toolbox/" style="left:5%;top:22.5%">
+<a class="ptext" data-c="toolbox" href="toolbox/" style="left:5%;top:19%">
 <span class="pe"><span data-l="nl">WETEN</span><span data-l="en">KNOW</span><i><span data-l="nl">nu tot 2030</span><span data-l="en">now to 2030</span></i></span>
 <b><span data-l="nl">Ken de <em>signalen</em></span><span data-l="en">Know the <em>signs</em></span></b>
 <span class="pd"><span data-l="nl">Waaiers en kaarten om klachten samen te herkennen.</span><span data-l="en">Fans and cards to recognise symptoms together.</span></span>
@@ -119,7 +118,7 @@
 <span class="pe"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span><i>2035 - 2040</i></span>
 <b><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></b>
 <span class="pd"><span data-l="nl">Een testkit die hormoonpatronen meet, naast hoe je je voelt.</span><span data-l="en">A testkit that measures hormone patterns, next to how you feel.</span></span>
-<span class="go"><span data-l="nl">Bekijk de testkit →</span><span data-l="en">See the testkit →</span></span>
+<span class="go"><span data-l="nl">Speculeer mee →</span><span data-l="en">Speculate with us →</span></span>
 </a>
 <span class="base" aria-hidden="true"><span data-l="nl">fundament: het ksyos-menopauzezorgpad</span><span data-l="en">foundation: the ksyos menopause care path</span></span>
 <span class="tl now" style="left:4.5%" aria-hidden="true"><span data-l="nl">NU</span><span data-l="en">NOW</span></span>
@@ -157,7 +156,7 @@
 <div class="card-top"><p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p><span class="tag"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></span></div>
 <h3><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></h3>
 <p><span data-l="nl">Een testkit voor thuis die hormoonpatronen meet, naast hoe je je voelt.</span><span data-l="en">A home testkit that measures hormone patterns, next to how you feel.</span></p>
-<span class="go"><span data-l="nl">Bekijk de testkit →</span><span data-l="en">See the testkit →</span></span>
+<span class="go"><span data-l="nl">Speculeer mee →</span><span data-l="en">Speculate with us →</span></span>
 </a>
 </div>
 </section>

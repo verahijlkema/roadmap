@@ -16,7 +16,7 @@
 .hero .lead{max-width:620px}
 
 /* Flat lay: vaste maat 1600x1000, geschaald naar de breedte */
-.flatlay{width:min(calc(100% - 48px), 1120px, calc((100vh - 190px) * 1.6));margin:0 auto;aspect-ratio:1600/1000;position:relative;overflow:hidden;border-radius:18px;background:#ECE7E0}
+.flatlay{width:min(calc(100% - 48px), calc(var(--maxw) - 48px));margin:0 auto;aspect-ratio:1420/1040;position:relative;overflow:hidden;border-radius:18px;background:#ECE7E0}
 .fl{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;color:#453D3C}
 .fl p{margin:0}
 .fl .m11{font-family:'IBM Plex Mono',monospace;font-size:11px}
@@ -30,7 +30,7 @@
 .fl .h28{font-size:28px;font-weight:500}
 .fl .h34{font-size:34px;line-height:1.15;font-weight:500}
 .fl .plum{color:#771A49}.fl .mut{color:#5E5553}
-.lid{position:absolute;left:150px;top:0;width:780px;height:360px;background:#FBF7F0;border-radius:0 0 4px 4px;box-shadow:0 2px 0 #E3DACB inset,0 10px 24px -14px rgba(69,61,60,.35);overflow:hidden}
+.lid{position:absolute;left:150px;top:0;width:780px;height:360px;background:#FBF7F0;border-radius:10px 10px 4px 4px;box-shadow:0 2px 0 #E3DACB inset,0 10px 24px -14px rgba(69,61,60,.35);overflow:hidden}
 .lid-a{position:absolute;right:24px;top:-43px;width:300px;height:330px;background:#771A49;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
 .lid-b{position:absolute;right:254px;top:187px;width:150px;height:150px;background:#F1A24B;border-radius:50% 50% 50% 0}
 .lid-t{position:absolute;left:56px;top:48px;width:300px;display:flex;flex-direction:column;gap:14px}
@@ -129,7 +129,7 @@
 <div class="wrap">
 <p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p>
 <h1><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></h1>
-<p class="lead"><span data-l="nl">Een thuistest die je hormonen meet, naast hoe je je voelt. Dit is een&nbsp;toekomstbeeld.</span><span data-l="en">A home test that measures your hormones, next to how you feel. This is a vision of the future.</span></p>
+<p class="lead"><span data-l="nl">Een thuistest die je hormonen meet, naast hoe je je voelt. Nog geen uitgewerkt ontwerp, maar een idee om samen over de toekomst na te&nbsp;denken.</span><span data-l="en">A home test that measures your hormones, next to how you feel. Not a finished design yet, but an idea to think about the future&nbsp;together.</span></p>
 <div class="phase" style="--pos:10%;--posn:10" aria-label="Ontwikkelfase: toekomstbeeld">
 <div class="track"></div><div class="fill"></div><div class="dot"></div>
 <ol>
@@ -245,7 +245,7 @@
 <script>
 (function(){
   var box=document.querySelector('.flatlay'), fl=document.getElementById('fl');
-  function fit(){ fl.style.transform='scale('+(box.clientWidth/1600)+')'; }
+  function fit(){ fl.style.transform='scale('+(box.clientWidth/1420)+') translate(-90px,60px)'; }
   fit(); window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
 })();
