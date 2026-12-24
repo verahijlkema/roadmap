@@ -4,69 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test je hormonen | Testkit</title>
-<meta name="description" content="Toekomstbeeld van een thuistestkit die hormoonpatronen meet naast hoe je je voelt. Uit het afstudeerproject 'Is this normal?' (TU Delft en Ksyos).">
+<meta name="description" content="Toekomstbeeld van een thuistestkit die hormonen meet naast hoe je je voelt. Uit het afstudeerproject 'Is this normal?' (TU Delft en Ksyos).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js"></script>
 <style>
-/* Kleurcode: oranje = vingerprik, paars = hormoonpatch, roze = klachten (dagboek) */
-:root{--prick:#F1A24B;--prick-ink:#4A2808;--patch:#771A49;--patch-tint:#F3D9E5;--klacht:#D42A7A}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:56px;padding-bottom:40px}
-.hero-text{flex:1 1 380px;display:flex;flex-direction:column;gap:18px}
-.hero-img{flex:1 1 440px;min-width:0}
-.hero-img svg{width:100%;height:auto}
-.legend{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
-.legend li{display:flex;align-items:center;gap:8px}
-.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* Kleurcode (intern): oranje = vingerprik, paars = hormoonpatch, roze = klachten */
+:root{--prick:#F1A24B;--prick-ink:#3A2208;--patch:#771A49;--patch-tint:#F6DDE8;--klacht:#D42A7A}
+.hero .wrap{padding-top:56px;padding-bottom:32px;display:flex;flex-direction:column;gap:18px;max-width:var(--maxw)}
+.hero .lead{max-width:620px}
 
-.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-.step{border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.step .num{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em}
-.step h3{font-size:28px;color:inherit}
+/* Flat lay: vaste maat 1600x1000, geschaald naar de breedte */
+.flatlay{width:calc(100% - 48px);max-width:1440px;margin:0 auto;aspect-ratio:1600/1000;position:relative;overflow:hidden;border-radius:18px;background:#ECE7E0}
+.fl{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;color:#453D3C}
+.fl p{margin:0}
+.fl .m11{font-family:'IBM Plex Mono',monospace;font-size:11px}
+.fl .m12{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5}
+.fl .m13{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em}
+.fl .m15{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.08em;color:#771A49}
+.fl .m18{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;color:#771A49}
+.fl .t14{font-size:14px;line-height:1.45}
+.fl .t15{font-size:15px;line-height:1.5;color:#5E5553}
+.fl .h24{font-size:24px;font-weight:500}
+.fl .h28{font-size:28px;font-weight:500}
+.fl .h34{font-size:34px;line-height:1.15;font-weight:500}
+.fl .plum{color:#771A49}.fl .mut{color:#5E5553}
+.lid{position:absolute;left:150px;top:0;width:780px;height:360px;background:#FBF7F0;border-radius:0 0 4px 4px;box-shadow:0 2px 0 #E3DACB inset,0 10px 24px -14px rgba(69,61,60,.35);overflow:hidden}
+.lid-a{position:absolute;right:24px;top:-43px;width:300px;height:330px;background:#771A49;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+.lid-b{position:absolute;right:254px;top:187px;width:150px;height:150px;background:#F1A24B;border-radius:50% 50% 50% 0}
+.lid-t{position:absolute;left:56px;top:48px;width:300px;display:flex;flex-direction:column;gap:14px}
+.tray{position:absolute;left:140px;top:360px;width:800px;height:420px;background:#F6F0E6;border-radius:6px;box-shadow:0 26px 40px -22px rgba(69,61,60,.45),0 0 0 1px #E1D6C4}
+.tray-in{position:absolute;inset:22px;background:#EFE6D8;border-radius:4px;box-shadow:inset 0 6px 12px -6px rgba(69,61,60,.3)}
+.comp{position:absolute;top:44px;height:330px;border-radius:6px;box-shadow:0 8px 14px -8px rgba(69,61,60,.5);display:flex;flex-direction:column;justify-content:space-between;padding:28px;box-sizing:border-box}
+.comp>div:first-child{display:flex;flex-direction:column;gap:6px}
+.c1{left:44px;width:340px;background:#F1A24B;color:#5A3410}.c1 .h28{color:#3A2208}
+.c2{left:404px;width:352px;background:#771A49;color:#F6DDE8}.c2 .h28{color:#FEF7EC}.c2 .m13{color:#F3C9DC}
+.row{display:flex;align-items:center;gap:10px}
+.drop{width:40px;height:40px;border-radius:50%;border:2px solid #3A2208;box-sizing:border-box}
+.c1 .m12{margin-left:8px;color:#3A2208}
+.pt{width:96px;height:70px;border-radius:22px;background:#FEF7EC;display:flex;align-items:center;justify-content:center;margin-right:6px}
+.pt div{width:46px;height:28px;border-radius:9px;border:2px solid #771A49;box-sizing:border-box}
+.lancet{position:absolute;left:190px;top:840px;width:130px;height:28px;border-radius:14px 6px 6px 14px;background:#F1A24B;transform:rotate(-14deg);box-shadow:0 8px 10px -6px rgba(69,61,60,.45)}
+.lancet div{position:absolute;right:-34px;top:4px;width:40px;height:20px;border-radius:3px 10px 10px 3px;background:#FBF7F0;box-shadow:0 0 0 1px #D9CDBA}
+.pad{position:absolute;left:390px;top:820px;width:100px;height:82px;background:#fff;border-radius:4px;transform:rotate(5deg);box-shadow:0 6px 10px -6px rgba(69,61,60,.35);display:flex;align-items:center;justify-content:center;text-align:center;color:#5E5553}
+.tube{position:absolute;left:540px;top:856px;display:flex;transform:rotate(-4deg)}
+.tb{width:128px;height:30px;background:#fff;border-radius:15px 0 0 15px;box-shadow:0 6px 10px -6px rgba(69,61,60,.4);display:flex;align-items:center;gap:6px;padding-left:16px;box-sizing:border-box}
+.tb span:first-child{width:50px;height:14px;background:#ECE7E0;border-radius:2px}
+.cap{width:42px;height:34px;margin-top:-2px;background:#F1A24B;border-radius:4px 8px 8px 4px;box-shadow:0 6px 10px -6px rgba(69,61,60,.4)}
+.patch{position:absolute;left:760px;top:830px;width:128px;height:92px;border-radius:28px;background:#771A49;transform:rotate(9deg);box-shadow:0 10px 14px -8px rgba(69,61,60,.45);display:flex;align-items:center;justify-content:center}
+.patch div{width:60px;height:36px;border-radius:11px;background:#FEF7EC}
+.ph{position:absolute;left:1050px;top:110px;width:390px;height:800px;border-radius:58px;background:#1F1A1A;transform:rotate(5deg);box-shadow:0 34px 50px -26px rgba(31,26,26,.6)}
+.ph-s{position:absolute;inset:14px;border-radius:46px;background:#FEF7EC;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:58px 26px 28px;box-sizing:border-box}
+.notch{position:absolute;left:50%;top:14px;width:110px;height:30px;margin-left:-55px;border-radius:15px;background:#1F1A1A}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline}
+.ph .h24{margin-top:14px}
+.ph-chart{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px #EADFCF}
+.keys2{display:flex;gap:16px;font-size:12px}
+.keys2 span{display:flex;align-items:center;gap:6px}
+.keys2 i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.ph-note{background:#F7E6EE;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ph-btns{margin-top:auto;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:500}
+.b1,.b2{height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center}
+.b1{background:#771A49;color:#FEF7EC}.b2{border:1.5px solid #771A49;color:#771A49}
+
+/* Stappen */
+.steps-sec{padding-top:72px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.step{border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.step .num{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;margin:0}
+.step .art{height:150px;display:flex;align-items:flex-end;margin:6px 0 10px}
+.step .art svg{height:100%;width:auto}
+.step h3{font-size:26px;color:inherit}
 .step p{margin:0;font-size:16px}
-.step svg{width:auto;max-width:100%;height:170px;margin:4px 0;align-self:flex-start}
-.s1{background:var(--prick);color:var(--prick-ink)}
-.s1 h3{color:#fff}
-.s2{background:var(--patch);color:var(--patch-tint)}
-.s2 h3{color:#FEF7EC}
-.s3{background:var(--beige);color:var(--dark)}
-.s3 h3{color:var(--plum)}
+.s1{background:var(--prick);color:var(--prick-ink)}.s1 h3{color:#3A2208}
+.s2{background:var(--patch);color:var(--patch-tint)}.s2 h3{color:#FEF7EC}
+.s3{background:var(--beige);color:var(--dark)}.s3 h3{color:var(--plum)}
 
-.diary{display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-top:20px;background:#FBE8F0;border-radius:20px;padding:40px}
-.diary-text{flex:1 1 320px;display:flex;flex-direction:column;gap:14px}
+/* Dagboek */
+.diary{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:20px;background:#FBE8F0;border-radius:20px;padding:44px}
+.diary-text{display:flex;flex-direction:column;gap:14px}
 .diary-text p{margin:0}
-.phone{flex:0 0 260px;height:520px;border-radius:40px;background:#1F1A1A;padding:10px;margin:0 auto}
-.screen{height:100%;border-radius:31px;background:#FEF7EC;padding:40px 18px 18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
-.screen::before{content:"";position:absolute;left:50%;top:10px;width:76px;height:22px;margin-left:-38px;border-radius:11px;background:#1F1A1A}
-.screen .app{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--patch);margin:0}
-.screen .day{font-size:18px;font-weight:500;margin:0}
-.chart{background:#fff;border-radius:12px;padding:10px;box-shadow:0 0 0 1px var(--line)}
-.chart svg{width:100%;height:auto;display:block}
-.keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;margin-top:6px}
-.keys span{display:flex;align-items:center;gap:5px}
-.keys i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.note{background:#FBE8F0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0}
-.btn{margin-top:auto;height:42px;border-radius:21px;background:var(--klacht);color:#fff;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.mini{background:#fff;border-radius:16px;padding:18px;box-shadow:0 0 0 1px #F1D3E1}
+.mini svg{width:100%;height:auto;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px}
+.keys span{display:flex;align-items:center;gap:6px}
+.keys i{width:16px;height:3px;border-radius:2px;display:inline-block}
 
-.why{background:var(--beige);margin-top:56px}
-.why .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:28px}
-.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.box{background:var(--paper);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.box h3{font-size:21px}
-.box p{margin:0;font-size:16px}
-.first{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:f}
-.first li{border-top:4px solid var(--beige2);padding-top:14px;font-size:16px}
-.first li::before{counter-increment:f;content:counter(f);display:block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--magenta);margin-bottom:6px}
+/* Achtergrond */
+.why{background:var(--beige);margin-top:72px}
+.why .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--paper);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.box h3{font-size:22px}
+.bl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+.bl li::marker{color:var(--magenta);font-family:'IBM Plex Mono',monospace}
+.bl b{color:var(--plum)}
 .src{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin:0}
 
-.ask{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding:80px 0}
-.ask h2{max-width:760px}
-.ask p{margin:0;max-width:560px;color:var(--muted)}
+.ask{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:80px 24px}
+.ask h2{max-width:720px}
+.ask p{margin:0;color:var(--muted)}
 .ask .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
 .pill{font-family:'IBM Plex Mono',monospace;font-size:14px;text-decoration:none;border:1.5px solid var(--plum);color:var(--plum);border-radius:999px;padding:10px 18px}
 .pill:hover{background:var(--plum);color:#fff}
-@media (max-width:900px){.steps-grid,.why-grid,.first{grid-template-columns:minmax(0,1fr)}.diary{padding:24px}}
+@media (max-width:900px){.steps-grid,.why-grid,.diary{grid-template-columns:minmax(0,1fr)}.diary{padding:24px}.flatlay{width:100%;border-radius:0}}
 </style>
 </head>
 <body>
@@ -85,144 +127,105 @@
 <main>
 <section class="hero">
 <div class="wrap">
-<div class="hero-text">
 <p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p>
 <h1><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></h1>
-<p class="lead"><span data-l="nl">Een thuistestkit die hormonen meet naast hoe je je voelt. Een toekomstbeeld: zo zou het kunnen werken, als we er genoeg over weten.</span><span data-l="en">A home testkit that measures hormones next to how you feel. A vision of the future: how it could work, once we know enough.</span></p>
+<p class="lead"><span data-l="nl">Een thuistest die je hormonen meet, naast hoe je je voelt. Dit is een toekomstbeeld.</span><span data-l="en">A home test that measures your hormones, next to how you feel. This is a vision of the future.</span></p>
 <ol class="phase" aria-label="Ontwikkelfase">
 <li class="now"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></li>
 <li>Prototype</li>
 <li><span data-l="nl">Getest</span><span data-l="en">Tested</span></li>
 <li><span data-l="nl">In gebruik</span><span data-l="en">In use</span></li>
 </ol>
-<ul class="legend">
-<li><i style="background:var(--prick)"></i><span data-l="nl">Vingerprik</span><span data-l="en">Finger prick</span></li>
-<li><i style="background:var(--patch)"></i><span data-l="nl">Hormoonpatch</span><span data-l="en">Hormone patch</span></li>
-<li><i style="background:var(--klacht)"></i><span data-l="nl">Klachten (dagboek)</span><span data-l="en">Symptoms (diary)</span></li>
-</ul>
 </div>
-<div class="hero-img">
-<svg viewBox="110 130 800 720" role="img" aria-label="Open thuistestkit van schuin boven. In de deksel de opdruk 'Inzicht in je eigen hormonen'. In de bak een paars vak met de hormoonpatch en een oranje vak met de vingerprik.">
-<defs><clipPath id="lidclip"><rect x="0" y="0" width="520" height="300" rx="4"></rect></clipPath></defs>
-<ellipse cx="500" cy="725" rx="360" ry="62" transform="rotate(14 500 725)" fill="#453D3C" opacity="0.14"></ellipse>
-<path d="M575 215 L646 234 L649 207 L578 188 Z" fill="#F7F3EC" stroke="#D8CFC1" stroke-width="1.5" stroke-linejoin="round"></path>
-<g transform="matrix(0.8831 0.2369 -0.0967 0.884 381 162.8)">
-<rect x="0" y="0" width="520" height="300" rx="4" fill="#FBF8F3" stroke="#D8CFC1" stroke-width="2"></rect>
-<g clip-path="url(#lidclip)">
-<path d="M340 36 L410 36 C458 36 482 60 482 108 C482 168 457 198 408 198 C363 198 340 176 340 132 Z" fill="#771A49"></path>
-<path d="M360 126 L378 100 L394 136 L412 86 L428 126 L444 104 L466 118" fill="none" stroke="#FEF7EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M360 162 Q378 150 396 162 T432 162 T466 160" fill="none" stroke="#F08BB8" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 8"></path>
-<path d="M30 250 Q30 196 86 196 Q142 196 142 250 L142 320 L30 320 Z" fill="#F1A24B"></path>
-<path d="M124 258 L180 258 Q218 258 218 292 L218 320 L124 320 Z" fill="#D42A7A" opacity="0.92"></path>
-</g>
-<text x="40" y="78" style="font-family:'IBM Plex Sans',sans-serif;font-size:30px;font-weight:500;fill:#453D3C">Inzicht in je</text>
-<text x="40" y="114" style="font-family:'IBM Plex Sans',sans-serif;font-size:30px;font-weight:500;fill:#453D3C">eigen hormonen</text>
-<text x="40" y="152" style="font-family:'IBM Plex Mono',monospace;font-size:17px;fill:#771A49">Thuistest</text>
-</g>
-<path d="M352 428 L811 551 L811 632 L352 509 Z" fill="#E4DCCF"></path>
-<path d="M160 572 L352 428 L352 509 L160 653 Z" fill="#DCD3C4"></path>
-<path d="M160 653 L619 776 L811 632 L352 509 Z" fill="#D6CCBC"></path>
-<path d="M184 588 L389 643 L565 511 L360 456 Z" fill="#771A49"></path>
-<path d="M406 648 L611 703 L787 571 L582 516 Z" fill="#F1A24B"></path>
-<path d="M389 643 L389 655 L565 523 L565 511 Z" fill="#5A1237"></path>
-<path d="M611 703 L611 715 L787 583 L787 571 Z" fill="#C97F2E"></path>
-<g transform="matrix(0.82 0.22 -0.4 0.3 360.4 456.4)">
-<rect x="70" y="120" width="110" height="150" rx="30" fill="#FEF7EC"></rect>
-<rect x="98" y="156" width="54" height="78" rx="14" fill="none" stroke="#771A49" stroke-width="6"></rect>
-<text x="125" y="350" text-anchor="middle" style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:500;fill:#F3D9E5">HORMOONPATCH</text>
-</g>
-<g transform="matrix(0.82 0.22 -0.4 0.3 581.8 515.8)">
-<path d="M125 70 Q100 116 108 136 Q125 160 142 136 Q150 116 125 70 Z" fill="#9E1B32"></path>
-<path d="M82 300 L84 230 Q90 194 125 194 Q160 194 166 230 L168 300" fill="none" stroke="#FEF7EC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M106 224 Q125 210 144 224" fill="none" stroke="#FEF7EC" stroke-width="6" stroke-linecap="round"></path>
-<text x="125" y="370" text-anchor="middle" style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:500;fill:#4A2808">VINGERPRIK</text>
-</g>
-<path d="M160 653 L619 776 L619 695 L160 572 Z" fill="#F7F2EA" stroke="#D8CFC1" stroke-width="1.5" stroke-linejoin="round"></path>
-<path d="M361 626 Q390 672 419 641 Z" fill="#F1A24B"></path>
-<path d="M619 776 L811 632 L811 551 L619 695 Z" fill="#E7E0D4" stroke="#D8CFC1" stroke-width="1.5" stroke-linejoin="round"></path>
-<path d="M160 572 L619 695 L811 551" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
+<div class="flatlay" role="img" aria-label="De thuistest: een doos met een oranje vak voor de vingerprik en een paars vak voor de hormoonpatch, met ernaast de app op een telefoon.">
+<div class="fl" id="fl" aria-hidden="true">
+<div class="lid"><div class="lid-a"></div><div class="lid-b"></div>
+<div class="lid-t"><p class="m15">THUISTEST</p><p class="h34">Inzicht in je hormonen</p><p class="t15">Aangevraagd via je zorgverlener. Bespreek uitslagen altijd met een consulent.</p></div></div>
+<div class="tray"><div class="tray-in"></div>
+<div class="comp c1"><div><p class="m13">STAP 1</p><p class="h28">Vingerprik</p><p class="t14">Meet schildklier, ijzer en cholesterol, om andere oorzaken uit te sluiten.</p></div><div class="row"><span class="drop"></span><span class="drop"></span><span class="drop"></span><p class="m12">3 druppels</p></div></div>
+<div class="comp c2"><div><p class="m13">STAP 2</p><p class="h28">Hormoonpatch</p><p class="t14">Draag hem 3 weken op je bovenarm. De patch meet hormonen, jij houdt bij wat je voelt.</p></div><div class="row"><div class="pt"><div></div></div><p class="m12">1 patch<br>1 applicator<br>21 dagen</p></div></div>
+</div>
+<div class="lancet"><div></div></div>
+<div class="pad"><p class="m11">Alcohol<br>pad</p></div>
+<div class="tube"><div class="tb"><span></span><span class="m11 plum">TSH, Fe</span></div><div class="cap"></div></div>
+<div class="patch"><div></div></div>
+<div class="ph"><div class="ph-s"><div class="notch"></div>
+<div class="ph-top"><p class="m18">Mijn hormonen</p><p class="m12 mut">patch status: actief</p></div>
+<p class="h24">Dag 9 van 21</p>
+<div class="ph-chart"><svg width="306" height="150" viewBox="0 0 306 150"><line x1="0" y1="140" x2="306" y2="140" stroke="#E3DACB"></line><line x1="0" y1="75" x2="306" y2="75" stroke="#F0E8DC"></line><polyline points="4,60 40,42 76,70 112,38 148,88 184,104 220,72 256,96 296,80" fill="none" stroke="#771A49" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="4,118 40,112 76,104 112,116 148,70 184,58 220,96 256,74 296,86" fill="none" stroke="#D42A7A" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>
+<div class="keys2"><span><i style="background:#771A49"></i>Hormoonpatroon</span><span><i style="background:#D42A7A"></i>Klachten (dagboek)</span></div></div>
+<div class="ph-note"><p class="m11 plum">OPGEVALLEN</p><p class="t14">Je slechtere nachten vallen samen met een daling in je hormoonpatroon. Bespreek dit met je consulent.</p></div>
+<div class="ph-btns"><div class="b1">Sla op</div><div class="b2">Delen</div></div>
+</div></div>
 </div>
 </div>
 </section>
 
-<section class="wrap">
-<p class="eyebrow"><span data-l="nl">ZO ZOU HET KUNNEN GAAN</span><span data-l="en">HOW IT COULD WORK</span></p>
-<h2 style="margin-top:10px"><span data-l="nl">Drie stappen, die op elkaar <em>voortbouwen</em></span><span data-l="en">Three steps that <em>build</em> on each other</span></h2>
+<section class="wrap steps-sec">
+<p class="eyebrow"><span data-l="nl">ZO WERKT HET</span><span data-l="en">HOW IT WORKS</span></p>
 <div class="steps-grid">
 <article class="step s1">
 <p class="num"><span data-l="nl">STAP 1</span><span data-l="en">STEP 1</span></p>
-<svg viewBox="0 0 240 200" aria-hidden="true"><g fill="none" stroke="#4A2808" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 200 L72 92 Q74 50 110 48 Q146 50 148 92 L150 200"></path><path d="M92 72 Q110 60 128 72 Q126 90 110 92 Q94 90 92 72"></path><path d="M110 8 Q95 28 100 37 Q110 50 121 37 Q125 28 110 8" fill="#9E1B32" stroke="#9E1B32"></path><path d="M172 126 L222 74 L234 86 L184 138 Z"></path><path d="M222 74 L230 66 M234 86 L242 78"></path><path d="M88 140 Q110 150 132 140 M90 165 Q110 174 130 165"></path></g></svg>
+<div class="art"><svg viewBox="40 0 210 200" aria-hidden="true"><g fill="none" stroke="#3A2208" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 200 L72 92 Q74 50 110 48 Q146 50 148 92 L150 200"></path><path d="M92 72 Q110 60 128 72 Q126 90 110 92 Q94 90 92 72"></path><path d="M110 8 Q95 28 100 37 Q110 50 121 37 Q125 28 110 8" fill="#9E1B32" stroke="#9E1B32"></path><path d="M172 126 L222 74 L234 86 L184 138 Z"></path><path d="M222 74 L230 66 M234 86 L242 78"></path><path d="M88 140 Q110 150 132 140 M90 165 Q110 174 130 165"></path></g></svg></div>
 <h3><span data-l="nl">Vingerprik</span><span data-l="en">Finger prick</span></h3>
-<p><span data-l="nl">Via je zorgverlener, thuis gedaan. Meet schildklier, ijzer en cholesterol. Zo sluit je andere oorzaken uit en heb je een startpunt.</span><span data-l="en">Ordered by your care provider, done at home. Measures thyroid, iron and cholesterol, to rule out other causes and set a starting point.</span></p>
+<p><span data-l="nl">Meet schildklier, ijzer en cholesterol, om andere oorzaken uit te sluiten.</span><span data-l="en">Measures thyroid, iron and cholesterol, to rule out other causes.</span></p>
 </article>
 <article class="step s2">
 <p class="num"><span data-l="nl">STAP 2</span><span data-l="en">STEP 2</span></p>
-<svg viewBox="0 0 240 200" aria-hidden="true"><g fill="none" stroke="#F3D9E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 0 L70 138 Q72 180 112 182 L236 182"></path><path d="M132 0 L132 118 Q134 122 140 122 L236 122"></path><rect x="84" y="48" width="36" height="44" rx="9"></rect><rect x="93" y="58" width="18" height="24" rx="5"></rect><path d="M150 56 Q160 70 150 84"></path><path d="M164 46 Q180 70 164 94"></path></g></svg>
+<div class="art"><svg viewBox="60 0 190 190" aria-hidden="true"><g fill="none" stroke="#F3D9E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 0 L70 138 Q72 180 112 182 L236 182"></path><path d="M132 0 L132 118 Q134 122 140 122 L236 122"></path><rect x="84" y="48" width="36" height="44" rx="9"></rect><rect x="93" y="58" width="18" height="24" rx="5"></rect><path d="M150 56 Q160 70 150 84"></path><path d="M164 46 Q180 70 164 94"></path></g></svg></div>
 <h3><span data-l="nl">Hormoonpatch</span><span data-l="en">Hormone patch</span></h3>
-<p><span data-l="nl">Drie weken op je bovenarm, op momenten die ertoe doen. De patch meet hoe je hormonen schommelen, naast wat je in je dagboek noteert.</span><span data-l="en">Three weeks on your upper arm, at moments that matter. The patch measures how your hormones fluctuate, next to what you note in your diary.</span></p>
+<p><span data-l="nl">Draag hem 3 weken op je bovenarm. De patch meet hormonen, jij houdt bij wat je voelt.</span><span data-l="en">Wear it on your upper arm for 3 weeks. The patch measures hormones, you note how you feel.</span></p>
 </article>
 <article class="step s3">
 <p class="num"><span data-l="nl">STAP 3</span><span data-l="en">STEP 3</span></p>
-<svg viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="#771A49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70 Q85 48 150 68 L150 150 Q85 130 20 152 Z"></path><path d="M150 68 Q215 48 280 70 L280 152 Q215 130 150 150"></path><circle cx="110" cy="84" r="24"></circle><circle cx="186" cy="80" r="24"></circle><path d="M134 84 Q148 72 162 82"></path><path d="M200 22 L206 6 M226 32 L240 20 M176 26 L172 10"></path></g></svg>
+<div class="art"><svg viewBox="10 0 280 165" aria-hidden="true"><g fill="none" stroke="#771A49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 72 Q85 50 150 70 L150 152 Q85 132 20 154 Z"></path><path d="M150 70 Q215 50 280 72 L280 154 Q215 132 150 152"></path><circle cx="112" cy="104" r="22"></circle><circle cx="186" cy="100" r="22"></circle><path d="M134 104 Q148 93 164 101"></path><path d="M196 40 L201 24 M222 50 L236 38 M172 44 L168 28"></path></g></svg></div>
 <h3><span data-l="nl">Afgestemde behandeling?</span><span data-l="en">Tailored treatment?</span></h3>
-<p><span data-l="nl">Met toestemming helpt je profiel onderzoek verder. Pas als blijkt dat patronen iets toevoegen, kan een behandeling erop worden afgestemd.</span><span data-l="en">With consent, your profile helps research. Only if patterns turn out to add something can treatment be tailored to them.</span></p>
+<p><span data-l="nl">Alleen als onderzoek laat zien dat het iets toevoegt.</span><span data-l="en">Only if research shows that it adds something.</span></p>
 </article>
 </div>
 
 <div class="diary">
 <div class="diary-text">
-<p class="eyebrow" style="color:var(--klacht)"><span data-l="nl">SAMEN MET JE DAGBOEK</span><span data-l="en">TOGETHER WITH YOUR DIARY</span></p>
-<h2><span data-l="nl">Een patroon zegt pas iets naast hoe je je <em>voelt</em></span><span data-l="en">A pattern only means something next to how you <em>feel</em></span></h2>
-<p><span data-l="nl">De app laat je hormoonpatroon zien naast de klachten uit je dagboek. Wat je zelf merkt, telt altijd mee. Een getal gaat daar nooit overheen.</span><span data-l="en">The app shows your hormone pattern next to the symptoms from your diary. What you notice yourself always counts. A number never overrules it.</span></p>
+<h2><span data-l="nl">Meten heeft pas zin naast je <em>ervaring</em></span><span data-l="en">Measuring only makes sense next to your <em>experience</em></span></h2>
+<p><span data-l="nl">De app zet je hormoonpatroon naast de klachten uit je dagboek. Wat jij voelt, blijft leidend.</span><span data-l="en">The app puts your hormone pattern next to the symptoms from your diary. How you feel stays leading.</span></p>
 <p><a href="../dagboek/"><span data-l="nl">Bekijk het dagboek →</span><span data-l="en">See the diary →</span></a></p>
 </div>
-<div class="phone" role="img" aria-label="Telefoon met de app: dag 9 van 21, een paarse lijn voor het hormoonpatroon en een roze stippellijn voor klachten.">
-<div class="screen">
-<p class="app"><span data-l="nl">Mijn hormonen</span><span data-l="en">My hormones</span></p>
-<p class="day"><span data-l="nl">Dag 9 van 21</span><span data-l="en">Day 9 of 21</span></p>
-<div class="chart">
-<svg viewBox="0 0 306 150" aria-hidden="true"><line x1="0" y1="140" x2="306" y2="140" stroke="#E3DACB"></line><polyline points="4,60 40,42 76,70 112,38 148,88 184,104 220,72 256,96 296,80" fill="none" stroke="#771A49" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="4,118 40,112 76,104 112,116 148,70 184,58 220,96 256,74 296,86" fill="none" stroke="#D42A7A" stroke-width="4" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>
-<div class="keys"><span><i style="background:#771A49"></i><span data-l="nl">Hormoonpatroon</span><span data-l="en">Hormone pattern</span></span><span><i style="background:#D42A7A"></i><span data-l="nl">Klachten</span><span data-l="en">Symptoms</span></span></div>
-</div>
-<p class="note"><span data-l="nl">Je slechtere nachten vallen samen met een daling. Bespreek dit met je consulent.</span><span data-l="en">Your worse nights coincide with a dip. Discuss this with your consultant.</span></p>
-<div class="btn"><span data-l="nl">Klacht noteren</span><span data-l="en">Note a symptom</span></div>
-</div>
+<div class="mini" role="img" aria-label="Grafiek: een paarse lijn voor het hormoonpatroon en een roze stippellijn voor klachten.">
+<svg viewBox="0 0 306 150" aria-hidden="true"><line x1="0" y1="140" x2="306" y2="140" stroke="#E3DACB"></line><line x1="0" y1="75" x2="306" y2="75" stroke="#F0E8DC"></line><polyline points="4,60 40,42 76,70 112,38 148,88 184,104 220,72 256,96 296,80" fill="none" stroke="#771A49" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="4,118 40,112 76,104 112,116 148,70 184,58 220,96 256,74 296,86" fill="none" stroke="#D42A7A" stroke-width="3.5" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>
+<div class="keys"><span><i style="background:#771A49"></i><span data-l="nl">Hormoonpatroon</span><span data-l="en">Hormone pattern</span></span><span><i style="background:#D42A7A"></i><span data-l="nl">Klachten (dagboek)</span><span data-l="en">Symptoms (diary)</span></span></div>
 </div>
 </div>
 </section>
 
 <section class="why">
 <div class="wrap">
-<p class="eyebrow"><span data-l="nl">WAAROM NOG EEN TOEKOMSTBEELD?</span><span data-l="en">WHY STILL A VISION?</span></p>
+<p class="eyebrow"><span data-l="nl">ACHTERGROND</span><span data-l="en">BACKGROUND</span></p>
 <div class="why-grid">
 <div class="box">
-<h3><span data-l="nl">Eén meting zegt weinig</span><span data-l="en">One value says little</span></h3>
-<p><span data-l="nl">Hormonen schommelen van dag tot dag. Daarom raden de richtlijnen hormoontests af om de perimenopauze vast te stellen.</span><span data-l="en">Hormones fluctuate from day to day. That is why guidelines advise against hormone tests to diagnose perimenopause.</span></p>
+<h3><span data-l="nl">Waarom nog een toekomstbeeld?</span><span data-l="en">Why still a vision?</span></h3>
+<ul class="bl">
+<li><b><span data-l="nl">Eén meting zegt weinig.</span><span data-l="en">One value says little.</span></b> <span data-l="nl">Hormonen schommelen van dag tot dag.</span><span data-l="en">Hormones fluctuate from day to day.</span></li>
+<li><b><span data-l="nl">Eerst onderzoek.</span><span data-l="en">Research first.</span></b> <span data-l="nl">We weten nog niet hoe patronen samenhangen met hoe je je voelt.</span><span data-l="en">We don't yet know how patterns relate to how you feel.</span></li>
+<li><b><span data-l="nl">Gevoelige gegevens.</span><span data-l="en">Sensitive data.</span></b> <span data-l="nl">Alleen gedeeld met jouw toestemming.</span><span data-l="en">Only shared with your consent.</span></li>
+</ul>
 </div>
 <div class="box">
-<h3><span data-l="nl">Eerst onderzoek</span><span data-l="en">Research first</span></h3>
-<p><span data-l="nl">We weten nog niet hoe hormoonpatronen samenhangen met hoe iemand zich voelt. De patch moet eerst helpen dat uit te zoeken.</span><span data-l="en">We don't yet know how hormone patterns relate to how someone feels. The patch should first help find that out.</span></p>
-</div>
-<div class="box">
-<h3><span data-l="nl">Gevoelige gegevens</span><span data-l="en">Sensitive data</span></h3>
-<p><span data-l="nl">Je gegevens zijn van jou. Ze worden alleen gedeeld als je daar toestemming voor geeft.</span><span data-l="en">Your data belongs to you. It is only shared when you give permission.</span></p>
+<h3><span data-l="nl">Wat moet er eerst gebeuren?</span><span data-l="en">What has to happen first?</span></h3>
+<ol class="bl">
+<li><span data-l="nl">Meten of het zorgpad klachten vermindert, en bij wie.</span><span data-l="en">Measure whether the care path reduces symptoms, and for whom.</span></li>
+<li><span data-l="nl">Onderzoeken of klachtenpatronen voorspellen welke behandeling werkt.</span><span data-l="en">Find out whether symptom patterns predict which treatment works.</span></li>
+<li><span data-l="nl">Testen of de patch meer laat zien dan het dagboek alleen.</span><span data-l="en">Test whether the patch shows more than the diary alone.</span></li>
+</ol>
 </div>
 </div>
 <p class="src">NHG-Standaard M73 (2024); NICE NG23 (2024); Ye et al. (2023), Nature Nanotechnology</p>
-<p class="eyebrow" style="margin-top:12px"><span data-l="nl">WAT ER EERST MOET GEBEUREN</span><span data-l="en">WHAT HAS TO HAPPEN FIRST</span></p>
-<ol class="first">
-<li><span data-l="nl">Bijhouden of het zorgpad klachten echt vermindert, en bij wie.</span><span data-l="en">Track whether the care path really reduces symptoms, and for whom.</span></li>
-<li><span data-l="nl">Onderzoeken of klachtenpatronen voorspellen welke behandeling werkt.</span><span data-l="en">Find out whether symptom patterns predict which treatment works.</span></li>
-<li><span data-l="nl">Testen of hormoonpatronen meer laten zien dan het dagboek alleen.</span><span data-l="en">Test whether hormone patterns show more than the diary alone.</span></li>
-</ol>
 </div>
 </section>
 
-<section class="wrap ask">
+<section class="ask">
 <p class="eyebrow"><span data-l="nl">EEN VRAAG AAN JOU</span><span data-l="en">A QUESTION FOR YOU</span></p>
-<h2><span data-l="nl">Zou jij drie weken een patch dragen, als het je hielp je eigen <em>patroon</em> te begrijpen?</span><span data-l="en">Would you wear a patch for three weeks, if it helped you understand your own <em>pattern</em>?</span></h2>
-<p><span data-l="nl">Wat zou je willen weten, en wat zou je tegenhouden?</span><span data-l="en">What would you want to know, and what would hold you back?</span></p>
+<h2><span data-l="nl">Zou jij 3 weken een patch dragen om je eigen <em>patroon</em> te zien?</span><span data-l="en">Would you wear a patch for 3 weeks to see your own <em>pattern</em>?</span></h2>
+<p><span data-l="nl">Wat zou je willen weten, en wat houdt je tegen?</span><span data-l="en">What would you want to know, and what holds you back?</span></p>
 <div class="links">
 <a class="pill" href="../"><span data-l="nl">← Terug naar de roadmap</span><span data-l="en">← Back to the roadmap</span></a>
 <a class="pill" href="../dagboek/"><span data-l="nl">Naar het dagboek</span><span data-l="en">Go to the diary</span></a>
@@ -236,5 +239,13 @@
 <p><span data-l="nl">Dit is een ontwerpproject en een toekomstbeeld, geen medisch product of advies.</span><span data-l="en">This is a design project and a vision of the future, not a medical product or advice.</span></p>
 </div>
 </footer>
+<script>
+(function(){
+  var box=document.querySelector('.flatlay'), fl=document.getElementById('fl');
+  function fit(){ fl.style.transform='scale('+(box.clientWidth/1600)+')'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+})();
+</script>
 </body>
 </html>
