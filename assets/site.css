@@ -9,6 +9,7 @@ html[data-lang="nl"] [data-l="en"], html[data-lang="en"] [data-l="nl"]{display:n
 body{margin:0;background:var(--paper);color:var(--dark);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.55}
 a{color:var(--plum)} a:hover{color:var(--magenta)}
 img{max-width:100%;display:block}
+p,li{text-wrap:pretty}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .mono{font-family:'IBM Plex Mono',monospace}
 
@@ -25,18 +26,21 @@ img{max-width:100%;display:block}
 
 /* Koppen */
 .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.1em;color:var(--magenta);margin:0}
-h1,h2,h3{font-family:'Inter Tight','IBM Plex Sans',sans-serif;font-weight:700;letter-spacing:-0.005em;line-height:1.1;color:var(--plum);margin:0}
+h1,h2,h3{text-wrap:balance;font-family:'Inter Tight','IBM Plex Sans',sans-serif;font-weight:700;letter-spacing:-0.005em;line-height:1.1;color:var(--plum);margin:0}
 h1{font-size:clamp(34px,5vw,56px)}
 h1 em,h2 em{font-style:normal;color:var(--magenta)}
 h2{font-size:clamp(26px,3.2vw,36px)}
 h3{font-size:20px}
 .lead{font-size:clamp(18px,2vw,21px);max-width:680px;color:var(--dark);margin:0}
 
-/* Fasebalk */
-.phase{display:flex;gap:0;list-style:none;padding:0;margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;max-width:520px}
-.phase li{flex:1;padding:8px 6px 0;border-top:4px solid var(--beige2);color:var(--muted)}
-.phase li.done{border-color:var(--orange)}
-.phase li.now{border-color:var(--magenta);color:var(--magenta);font-weight:500}
+/* Fasebalk: doorlopende gradient met een markering voor waar het concept nu staat */
+.phase{position:relative;max-width:520px;padding-top:2px}
+.phase .track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--magenta) 55%,var(--plum));opacity:.22}
+.phase .fill{position:absolute;left:0;top:2px;height:6px;width:var(--pos);border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--magenta) 55%,var(--plum));background-size:calc(100% * 100 / var(--posn)) 100%}
+.phase .dot{position:absolute;top:-1px;left:var(--pos);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--magenta);box-sizing:border-box}
+.phase ol{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.phase ol li:nth-child(2){text-align:center}.phase ol li:nth-child(3){text-align:center}.phase ol li:last-child{text-align:right}
+.phase ol li.now{color:var(--magenta);font-weight:500}
 
 .section{padding:56px 0}
 footer{padding:40px 0 56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}

@@ -16,7 +16,7 @@
 .hero .lead{max-width:620px}
 
 /* Flat lay: vaste maat 1600x1000, geschaald naar de breedte */
-.flatlay{width:calc(100% - 48px);max-width:1440px;margin:0 auto;aspect-ratio:1600/1000;position:relative;overflow:hidden;border-radius:18px;background:#ECE7E0}
+.flatlay{width:min(calc(100% - 48px), 1120px, calc((100vh - 190px) * 1.6));margin:0 auto;aspect-ratio:1600/1000;position:relative;overflow:hidden;border-radius:18px;background:#ECE7E0}
 .fl{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;color:#453D3C}
 .fl p{margin:0}
 .fl .m11{font-family:'IBM Plex Mono',monospace;font-size:11px}
@@ -129,13 +129,16 @@
 <div class="wrap">
 <p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p>
 <h1><span data-l="nl">Test je <em>hormonen</em></span><span data-l="en">Test your <em>hormones</em></span></h1>
-<p class="lead"><span data-l="nl">Een thuistest die je hormonen meet, naast hoe je je voelt. Dit is een toekomstbeeld.</span><span data-l="en">A home test that measures your hormones, next to how you feel. This is a vision of the future.</span></p>
-<ol class="phase" aria-label="Ontwikkelfase">
+<p class="lead"><span data-l="nl">Een thuistest die je hormonen meet, naast hoe je je voelt. Dit is een&nbsp;toekomstbeeld.</span><span data-l="en">A home test that measures your hormones, next to how you feel. This is a vision of the future.</span></p>
+<div class="phase" style="--pos:10%;--posn:10" aria-label="Ontwikkelfase: toekomstbeeld">
+<div class="track"></div><div class="fill"></div><div class="dot"></div>
+<ol>
 <li class="now"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></li>
 <li>Prototype</li>
 <li><span data-l="nl">Getest</span><span data-l="en">Tested</span></li>
 <li><span data-l="nl">In gebruik</span><span data-l="en">In use</span></li>
 </ol>
+</div>
 </div>
 <div class="flatlay" role="img" aria-label="De thuistest: een doos met een oranje vak voor de vingerprik en een paars vak voor de hormoonpatch, met ernaast de app op een telefoon.">
 <div class="fl" id="fl" aria-hidden="true">
@@ -168,26 +171,26 @@
 <p class="num"><span data-l="nl">STAP 1</span><span data-l="en">STEP 1</span></p>
 <div class="art"><svg viewBox="40 0 210 200" aria-hidden="true"><g fill="none" stroke="#3A2208" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 200 L72 92 Q74 50 110 48 Q146 50 148 92 L150 200"></path><path d="M92 72 Q110 60 128 72 Q126 90 110 92 Q94 90 92 72"></path><path d="M110 8 Q95 28 100 37 Q110 50 121 37 Q125 28 110 8" fill="#9E1B32" stroke="#9E1B32"></path><path d="M172 126 L222 74 L234 86 L184 138 Z"></path><path d="M222 74 L230 66 M234 86 L242 78"></path><path d="M88 140 Q110 150 132 140 M90 165 Q110 174 130 165"></path></g></svg></div>
 <h3><span data-l="nl">Vingerprik</span><span data-l="en">Finger prick</span></h3>
-<p><span data-l="nl">Meet schildklier, ijzer en cholesterol, om andere oorzaken uit te sluiten.</span><span data-l="en">Measures thyroid, iron and cholesterol, to rule out other causes.</span></p>
+<p><span data-l="nl">Meet schildklier, ijzer en cholesterol, om andere oorzaken uit te&nbsp;sluiten.</span><span data-l="en">Measures thyroid, iron and cholesterol, to rule out other causes.</span></p>
 </article>
 <article class="step s2">
 <p class="num"><span data-l="nl">STAP 2</span><span data-l="en">STEP 2</span></p>
 <div class="art"><svg viewBox="60 0 190 190" aria-hidden="true"><g fill="none" stroke="#F3D9E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 0 L70 138 Q72 180 112 182 L236 182"></path><path d="M132 0 L132 118 Q134 122 140 122 L236 122"></path><rect x="84" y="48" width="36" height="44" rx="9"></rect><rect x="93" y="58" width="18" height="24" rx="5"></rect><path d="M150 56 Q160 70 150 84"></path><path d="M164 46 Q180 70 164 94"></path></g></svg></div>
 <h3><span data-l="nl">Hormoonpatch</span><span data-l="en">Hormone patch</span></h3>
-<p><span data-l="nl">Draag hem 3 weken op je bovenarm. De patch meet hormonen, jij houdt bij wat je voelt.</span><span data-l="en">Wear it on your upper arm for 3 weeks. The patch measures hormones, you note how you feel.</span></p>
+<p><span data-l="nl">Draag hem 3 weken op je bovenarm. De patch meet hormonen, jij houdt bij wat je&nbsp;voelt.</span><span data-l="en">Wear it on your upper arm for 3 weeks. The patch measures hormones, you note how you feel.</span></p>
 </article>
 <article class="step s3">
 <p class="num"><span data-l="nl">STAP 3</span><span data-l="en">STEP 3</span></p>
 <div class="art"><svg viewBox="10 0 280 165" aria-hidden="true"><g fill="none" stroke="#771A49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 72 Q85 50 150 70 L150 152 Q85 132 20 154 Z"></path><path d="M150 70 Q215 50 280 72 L280 154 Q215 132 150 152"></path><circle cx="112" cy="104" r="22"></circle><circle cx="186" cy="100" r="22"></circle><path d="M134 104 Q148 93 164 101"></path><path d="M196 40 L201 24 M222 50 L236 38 M172 44 L168 28"></path></g></svg></div>
 <h3><span data-l="nl">Afgestemde behandeling?</span><span data-l="en">Tailored treatment?</span></h3>
-<p><span data-l="nl">Alleen als onderzoek laat zien dat het iets toevoegt.</span><span data-l="en">Only if research shows that it adds something.</span></p>
+<p><span data-l="nl">Alleen als onderzoek laat zien dat het iets&nbsp;toevoegt.</span><span data-l="en">Only if research shows that it adds something.</span></p>
 </article>
 </div>
 
 <div class="diary">
 <div class="diary-text">
-<h2><span data-l="nl">Meten heeft pas zin naast je <em>ervaring</em></span><span data-l="en">Measuring only makes sense next to your <em>experience</em></span></h2>
-<p><span data-l="nl">De app zet je hormoonpatroon naast de klachten uit je dagboek. Wat jij voelt, blijft leidend.</span><span data-l="en">The app puts your hormone pattern next to the symptoms from your diary. How you feel stays leading.</span></p>
+<h2><span data-l="nl">Metingen zeggen weinig zonder jouw <em>ervaring</em></span><span data-l="en">Measurements say little without your <em>experience</em></span></h2>
+<p><span data-l="nl">De app zet je hormoonpatroon naast de klachten uit je dagboek. Wat jij voelt, blijft&nbsp;leidend.</span><span data-l="en">The app puts your hormone pattern next to the symptoms from your diary. How you feel stays leading.</span></p>
 <p><a href="../dagboek/"><span data-l="nl">Bekijk het dagboek →</span><span data-l="en">See the diary →</span></a></p>
 </div>
 <div class="mini" role="img" aria-label="Grafiek: een paarse lijn voor het hormoonpatroon en een roze stippellijn voor klachten.">
@@ -204,17 +207,17 @@
 <div class="box">
 <h3><span data-l="nl">Waarom nog een toekomstbeeld?</span><span data-l="en">Why still a vision?</span></h3>
 <ul class="bl">
-<li><b><span data-l="nl">Eén meting zegt weinig.</span><span data-l="en">One value says little.</span></b> <span data-l="nl">Hormonen schommelen van dag tot dag.</span><span data-l="en">Hormones fluctuate from day to day.</span></li>
-<li><b><span data-l="nl">Eerst onderzoek.</span><span data-l="en">Research first.</span></b> <span data-l="nl">We weten nog niet hoe patronen samenhangen met hoe je je voelt.</span><span data-l="en">We don't yet know how patterns relate to how you feel.</span></li>
-<li><b><span data-l="nl">Gevoelige gegevens.</span><span data-l="en">Sensitive data.</span></b> <span data-l="nl">Alleen gedeeld met jouw toestemming.</span><span data-l="en">Only shared with your consent.</span></li>
+<li><b><span data-l="nl">Eén meting zegt weinig.</span><span data-l="en">One value says little.</span></b> <span data-l="nl">Hormonen schommelen van dag&nbsp;tot&nbsp;dag.</span><span data-l="en">Hormones fluctuate from day&nbsp;to&nbsp;day.</span></li>
+<li><b><span data-l="nl">Eerst onderzoek.</span><span data-l="en">Research first.</span></b> <span data-l="nl">We weten nog niet hoe patronen samenhangen met hoe je je&nbsp;voelt.</span><span data-l="en">We don't yet know how patterns relate to how you feel.</span></li>
+<li><b><span data-l="nl">Gevoelige gegevens.</span><span data-l="en">Sensitive data.</span></b> <span data-l="nl">Alleen gedeeld met jouw&nbsp;toestemming.</span><span data-l="en">Only shared with your consent.</span></li>
 </ul>
 </div>
 <div class="box">
 <h3><span data-l="nl">Wat moet er eerst gebeuren?</span><span data-l="en">What has to happen first?</span></h3>
 <ol class="bl">
-<li><span data-l="nl">Meten of het zorgpad klachten vermindert, en bij wie.</span><span data-l="en">Measure whether the care path reduces symptoms, and for whom.</span></li>
-<li><span data-l="nl">Onderzoeken of klachtenpatronen voorspellen welke behandeling werkt.</span><span data-l="en">Find out whether symptom patterns predict which treatment works.</span></li>
-<li><span data-l="nl">Testen of de patch meer laat zien dan het dagboek alleen.</span><span data-l="en">Test whether the patch shows more than the diary alone.</span></li>
+<li><span data-l="nl">Meten of het zorgpad klachten vermindert, en bij&nbsp;wie.</span><span data-l="en">Measure whether the care path reduces symptoms, and for whom.</span></li>
+<li><span data-l="nl">Onderzoeken of klachtenpatronen voorspellen welke behandeling&nbsp;werkt.</span><span data-l="en">Find out whether symptom patterns predict which treatment works.</span></li>
+<li><span data-l="nl">Testen of de patch meer laat zien dan het dagboek&nbsp;alleen.</span><span data-l="en">Test whether the patch shows more than the diary alone.</span></li>
 </ol>
 </div>
 </div>
