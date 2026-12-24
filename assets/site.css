@@ -1,0 +1,43 @@
+/* Gedeelde stijl voor roadmap, toolbox, dagboek en testkit */
+:root{
+  --magenta:#D42A7A; --plum:#771A49; --orange:#F1A24B; --cream:#FBF4EA;
+  --paper:#FFFDF9; --dark:#453D3C; --muted:#6B6260; --line:#EADFCF;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html[data-lang="nl"] [data-l="en"], html[data-lang="en"] [data-l="nl"]{display:none !important}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--plum)} a:hover{color:var(--magenta)}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* Bovenbalk met de drie concepten */
+.topbar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.home{font-family:'IBM Plex Mono',monospace;font-size:14px;text-decoration:none;color:var(--plum);margin-right:auto}
+.concepts{display:flex;gap:4px;flex-wrap:wrap}
+.concepts a{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-decoration:none;color:var(--dark);padding:8px 12px;border-radius:999px}
+.concepts a:hover{background:#F4E7DA}
+.concepts a[aria-current="page"]{background:var(--plum);color:#fff}
+.langbtn{font-family:'IBM Plex Mono',monospace;font-size:13px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.langbtn:hover{background:var(--plum);color:#fff}
+
+/* Koppen */
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.1em;color:var(--magenta);margin:0}
+h1,h2,h3{font-weight:700;line-height:1.1;color:var(--plum);margin:0}
+h1{font-size:clamp(34px,5vw,56px)}
+h1 em,h2 em{font-style:normal;color:var(--magenta)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:20px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:680px;color:var(--dark);margin:0}
+
+/* Fasebalk */
+.phase{display:flex;gap:0;list-style:none;padding:0;margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;max-width:520px}
+.phase li{flex:1;padding:8px 6px 0;border-top:4px solid var(--line);color:var(--muted)}
+.phase li.done{border-color:var(--orange)}
+.phase li.now{border-color:var(--magenta);color:var(--magenta);font-weight:500}
+
+.section{padding:56px 0}
+footer{padding:40px 0 56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:640px){.concepts a{padding:8px 9px}.section{padding:40px 0}}
