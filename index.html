@@ -6,36 +6,48 @@
 <title>Is this normal? Roadmap</title>
 <meta name="description" content="Roadmap van het afstudeerproject 'Is this normal?' (TU Delft en Ksyos): drie stappen naar betere herkenning van de perimenopauze.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <style>
-.hero{padding:40px 0 24px;display:flex;flex-direction:column;gap:16px}
-.poster{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(69,61,60,.6)}
+.hero{padding-top:48px;padding-bottom:24px;display:flex;flex-direction:column;gap:16px}
+.poster{position:relative;border-radius:16px;overflow:hidden;margin-top:12px}
 .poster img{width:100%;height:auto}
 .spot{position:absolute;width:18%;aspect-ratio:1;border-radius:50%;outline:none}
 .spot::after{content:"";position:absolute;inset:-2%;border-radius:50%;border:4px solid transparent;transition:border-color .2s, transform .2s}
 .spot:hover::after,.spot:focus-visible::after{border-color:var(--orange);transform:scale(1.04)}
 .spot span{position:absolute;left:50%;bottom:-2%;transform:translate(-50%,100%);background:var(--plum);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s}
 .spot:hover span,.spot:focus-visible span{opacity:1}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
-.card{background:var(--paper);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--dark);box-shadow:0 0 0 1px var(--line);transition:transform .15s, box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--plum);color:var(--dark)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{background:var(--beige);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--dark);transition:background .15s, transform .15s}
+.card:hover{background:var(--beige2);transform:translateY(-2px);color:var(--dark)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.card .eyebrow{font-size:13px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--plum);white-space:nowrap}
+.card h3{font-size:24px}
 .card h3 em{font-style:normal;color:var(--magenta)}
 .card p{margin:0;font-size:16px}
-.card .go{margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--plum)}
-.tag{display:inline-block;align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:4px 10px;border-radius:999px;background:#F4E7DA;color:var(--plum)}
-.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.about h3{margin-bottom:10px}
-.about p{margin:0 0 12px;font-size:16px}
-.nums{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
-.nums li{font-size:15px}
-.nums b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--magenta);display:inline-block;min-width:56px}
-.src{font-size:13px;color:var(--muted)}
-.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
-.steps li b{display:block;color:var(--plum)}
-.steps li span{font-size:15px}
-@media (max-width:860px){.cards,.about{grid-template-columns:minmax(0,1fr)}.spot span{display:none}}
+.card .go{margin-top:auto;padding-top:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--plum)}
+
+.background{background:var(--beige);margin-top:48px}
+.background .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box{background:var(--paper);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.box h3{font-size:22px}
+.box p{margin:0;font-size:16px}
+.stats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.stats li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:baseline;font-size:15px;line-height:1.4}
+.stats b{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:22px;color:var(--magenta);letter-spacing:-0.01em}
+.src{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:auto !important}
+.quote{font-size:15px !important;color:var(--plum);background:var(--beige);border-radius:12px;padding:14px 16px}
+.quote .eyebrow{display:block;font-size:11px;margin-bottom:6px}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.4}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;color:var(--plum)}
+.steps div>span{color:var(--muted)}
+@media (max-width:900px){.cards,.about{grid-template-columns:minmax(0,1fr)}.spot span{display:none}}
 </style>
 </head>
 <body>
@@ -58,7 +70,7 @@
 <p class="lead"><span data-l="nl">Rond je 40e kunnen je hormonen gaan schommelen. Dat kan veel verschillende klachten geven, ook als je nog gewoon menstrueert.</span><span data-l="en">Around your 40s, your hormones can start to fluctuate. This can cause many different complaints, even if you still have regular periods.</span></p>
 
 <div class="poster">
-<img src="assets/roadmap-poster.jpg" srcset="assets/roadmap-poster-small.jpg 1200w, assets/roadmap-poster.jpg 2400w" sizes="(max-width:1168px) 100vw, 1120px" width="2400" height="1726" alt="Roadmap als landschap: van een wankele brug nu, via een viaduct, naar een stevige weg in 2040, met drie cirkels voor de toolbox, het dagboek en de testkit.">
+<img src="assets/roadmap-poster.jpg" srcset="assets/roadmap-poster-small.jpg 1200w, assets/roadmap-poster.jpg 2400w" sizes="(max-width:1168px) 100vw, 1072px" width="2400" height="1726" alt="Roadmap als landschap: van een wankele brug nu, via een viaduct, naar een stevige weg in 2040, met drie cirkels voor de toolbox, het dagboek en de testkit.">
 <a class="spot" href="toolbox/" style="left:5%;top:41%" aria-label="Toolbox"><span data-l="nl">Naar de toolbox</span><span data-l="en">Go to the toolbox</span></a>
 <a class="spot" href="dagboek/" style="left:34.9%;top:33.6%" aria-label="Dagboek"><span data-l="nl">Naar het dagboek</span><span data-l="en">Go to the diary</span></a>
 <a class="spot" href="testkit/" style="left:65.1%;top:23.6%" aria-label="Testkit"><span data-l="nl">Naar de testkit</span><span data-l="en">Go to the testkit</span></a>
@@ -66,53 +78,54 @@
 
 <div class="cards">
 <a class="card" href="toolbox/">
-<span class="tag"><span data-l="nl">In gebruik</span><span data-l="en">In use</span></span>
-<p class="eyebrow"><span data-l="nl">WETEN</span><span data-l="en">KNOW</span></p>
+<div class="card-top"><p class="eyebrow"><span data-l="nl">WETEN</span><span data-l="en">KNOW</span></p><span class="tag"><span data-l="nl">In gebruik</span><span data-l="en">In use</span></span></div>
 <h3><span data-l="nl">Is dit de <em>perimenopauze</em>?</span><span data-l="en">Is this <em>perimenopause</em>?</span></h3>
 <p><span data-l="nl">Waaiers en kaarten die patiënten en huisartsen helpen klachten te herkennen en te bespreken.</span><span data-l="en">Fans and cards that help patients and GPs recognise and discuss complaints.</span></p>
 <span class="go"><span data-l="nl">Bekijk de toolbox →</span><span data-l="en">See the toolbox →</span></span>
 </a>
 <a class="card" href="dagboek/">
-<span class="tag"><span data-l="nl">Prototype</span><span data-l="en">Prototype</span></span>
-<p class="eyebrow"><span data-l="nl">BIJHOUDEN</span><span data-l="en">TRACK</span></p>
-<h3><span data-l="nl">Wat komt steeds <em>terug</em>?</span><span data-l="en">What keeps <em>coming back</em>?</span></h3>
-<p><span data-l="nl">Een dagboek waarin je vertelt, typt of aantikt hoe je dag was, en dat patronen laat zien.</span><span data-l="en">A diary where you tell, type or tap how your day was, and that shows patterns over time.</span></p>
+<div class="card-top"><p class="eyebrow"><span data-l="nl">BIJHOUDEN</span><span data-l="en">TRACK</span></p><span class="tag">Prototype</span></div>
+<h3><span data-l="nl">Zit er een <em>patroon</em> in je klachten?</span><span data-l="en">Is there a <em>pattern</em> in your symptoms?</span></h3>
+<p><span data-l="nl">Een dagboek waarin je vertelt, typt of aantikt hoe je dag was. Zo zie je wat steeds terugkomt.</span><span data-l="en">A diary where you tell, type or tap how your day was, so you can see what keeps coming back.</span></p>
 <span class="go"><span data-l="nl">Probeer het dagboek →</span><span data-l="en">Try the diary →</span></span>
 </a>
 <a class="card" href="testkit/">
-<span class="tag"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></span>
-<p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p>
-<h3><span data-l="nl">Wat zegt je <em>lichaam</em>?</span><span data-l="en">What is your <em>body</em> telling you?</span></h3>
-<p><span data-l="nl">Een testkit voor thuis die hormoonpatronen meet naast hoe je je voelt.</span><span data-l="en">A home testkit that measures hormone patterns next to how you feel.</span></p>
+<div class="card-top"><p class="eyebrow"><span data-l="nl">METEN</span><span data-l="en">MEASURE</span></p><span class="tag"><span data-l="nl">Toekomstbeeld</span><span data-l="en">Future vision</span></span></div>
+<h3><span data-l="nl">Wat doen je <em>hormonen</em>?</span><span data-l="en">What are your <em>hormones</em> doing?</span></h3>
+<p><span data-l="nl">Een testkit voor thuis die hormoonpatronen meet, naast hoe je je voelt.</span><span data-l="en">A home testkit that measures hormone patterns, next to how you feel.</span></p>
 <span class="go"><span data-l="nl">Bekijk de testkit →</span><span data-l="en">See the testkit →</span></span>
 </a>
 </div>
 </section>
 
-<section class="wrap section">
+<section class="background">
+<div class="wrap">
+<p class="eyebrow"><span data-l="nl">ACHTERGROND</span><span data-l="en">BACKGROUND</span></p>
 <div class="about">
-<div>
+<div class="box">
 <h3><span data-l="nl">Het onderwerp</span><span data-l="en">The topic</span></h3>
-<p><span data-l="nl">De perimenopauze is de fase vóór de laatste menstruatie. Klachten worden vaak laat herkend, door patiënten en zorgverleners.</span><span data-l="en">Perimenopause is the phase before the final period. Complaints are often recognised late, by patients and clinicians alike.</span></p>
-<ul class="nums">
-<li><b>1,8 mln</b><span data-l="nl">vrouwen in Nederland in de overgang</span><span data-l="en">women in the Netherlands in the menopausal transition</span></li>
-<li><b>1 op 3</b><span data-l="nl">heeft klachten die het dagelijks leven raken</span><span data-l="en">have complaints that affect daily life</span></li>
-<li><b>0</b><span data-l="nl">betrouwbare tests: hormoonwaarden schommelen</span><span data-l="en">reliable tests: hormone levels fluctuate</span></li>
+<p><span data-l="nl">De perimenopauze is de fase vóór de laatste menstruatie. Klachten worden vaak laat herkend, door patiënten én zorgverleners.</span><span data-l="en">Perimenopause is the phase before the final period. Complaints are often recognised late, by patients and clinicians alike.</span></p>
+<ul class="stats">
+<li><b>1,8 mln</b><span><span data-l="nl">vrouwen in Nederland zitten in de overgang</span><span data-l="en">women in the Netherlands are in the menopausal transition</span></span></li>
+<li><b><span data-l="nl">1 op 3</span><span data-l="en">1 in 3</span></b><span><span data-l="nl">heeft klachten die het dagelijks leven raken</span><span data-l="en">have complaints that affect daily life</span></span></li>
+<li><b>34%</b><span><span data-l="nl">van het verzuim bij vrouwen van 40 tot 60 hangt samen met de overgang</span><span data-l="en">of sick leave in women aged 40 to 60 is linked to menopause</span></span></li>
 </ul>
-<p class="src">NVOG (2026); NHG-Standaard M73 (2024); NICE NG23 (2024)</p>
+<p class="src">NVOG (2026); Geukes et al. (2011)</p>
 </div>
-<div>
+<div class="box">
 <h3><span data-l="nl">Het project</span><span data-l="en">The project</span></h3>
-<p><span data-l="nl">"Is this normal?" is een afstudeerproject van de master Integrated Product Design aan de TU Delft, samen met Ksyos.</span><span data-l="en">"Is this normal?" is a graduation project in the MSc Integrated Product Design at TU Delft, in collaboration with Ksyos.</span></p>
-<p><span data-l="nl">Het doel: patiënten en huisartsen helpen deze levensfase op tijd en met vertrouwen te herkennen, met een gedeelde taal om klachten te benoemen en te plaatsen.</span><span data-l="en">The aim: help patients and GPs recognise this life phase in time and with confidence, with a shared language to name and place symptoms.</span></p>
+<p><span data-l="nl">Afstudeerproject van de master Integrated Product Design aan de TU Delft, samen met Ksyos.</span><span data-l="en">Graduation project in the MSc Integrated Product Design at TU Delft, in collaboration with Ksyos.</span></p>
+<p class="quote"><span class="eyebrow"><span data-l="nl">ONTWERPDOEL</span><span data-l="en">DESIGN AIM</span></span><span data-l="nl">Patiënten en huisartsen helpen deze levensfase op tijd en met vertrouwen te herkennen, met een gedeelde taal om klachten te benoemen.</span><span data-l="en">Help patients and GPs recognise this life phase in time and with confidence, with a shared language to name symptoms.</span></p>
+<p class="src">Vera Hijlkema, <span data-l="nl">december 2026</span><span data-l="en">December 2026</span></p>
 </div>
-<div>
+<div class="box">
 <h3><span data-l="nl">De aanpak</span><span data-l="en">The approach</span></h3>
 <ol class="steps">
-<li><b><span data-l="nl">Begrijpen</span><span data-l="en">Understand</span></b><span><span data-l="nl">164 enquête-antwoorden, 11 interviews, 10 locaties bezocht</span><span data-l="en">164 survey answers, 11 interviews, 10 sites visited</span></span></li>
-<li><b><span data-l="nl">Samenbrengen</span><span data-l="en">Synthesise</span></b><span><span data-l="nl">145 contextfactoren, 9 toekomstbeelden, 7 ontwerpprincipes</span><span data-l="en">145 context factors, 9 futures, 7 design principles</span></span></li>
-<li><b><span data-l="nl">Ontwerpen</span><span data-l="en">Design</span></b><span><span data-l="nl">3 co-designsessies, 3 testrondes, 6 vergelijkende evaluaties</span><span data-l="en">3 co-design sessions, 3 test rounds, 6 comparative evaluations</span></span></li>
+<li><div><b><span data-l="nl">Begrijpen</span><span data-l="en">Understand</span></b><span><span data-l="nl">164 enquête-antwoorden, 11 interviews, 10 locaties bezocht</span><span data-l="en">164 survey answers, 11 interviews, 10 sites visited</span></span></div></li>
+<li><div><b><span data-l="nl">Samenbrengen</span><span data-l="en">Synthesise</span></b><span><span data-l="nl">145 contextfactoren, 9 toekomstbeelden, 7 ontwerpprincipes</span><span data-l="en">145 context factors, 9 futures, 7 design principles</span></span></div></li>
+<li><div><b><span data-l="nl">Ontwerpen</span><span data-l="en">Design</span></b><span><span data-l="nl">3 co-designsessies, 3 testrondes, 6 vergelijkende evaluaties</span><span data-l="en">3 co-design sessions, 3 test rounds, 6 comparative evaluations</span></span></div></li>
 </ol>
+</div>
 </div>
 </div>
 </section>
@@ -120,7 +133,7 @@
 
 <footer>
 <div class="wrap">
-<p>Vera Hijlkema | TU Delft | Ksyos | <span data-l="nl">december 2026</span><span data-l="en">December 2026</span></p>
+<p>Vera Hijlkema | TU Delft | Ksyos</p>
 <p><span data-l="nl">Dit is een ontwerpproject, geen medisch advies. Twijfel je over klachten? Bespreek ze met je huisarts.</span><span data-l="en">This is a design project, not medical advice. Unsure about symptoms? Discuss them with your GP.</span></p>
 </div>
 </footer>
